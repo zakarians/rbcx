@@ -1,0 +1,623 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jujutsu Shenanigans Exclusive Rewards</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Trebuchet MS', Arial, sans-serif;
+      background: linear-gradient(180deg, #3a0ca3 0%, #4361ee 50%, #4cc9f0 100%);
+      color: #fff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      flex-direction: column;
+    }
+
+    h1 {
+      text-align: center;
+      margin: 30px 0 10px;
+      font-size: 32px;
+      text-shadow: 0 0 10px rgba(0,0,0,0.5);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 25px;
+      width: 95%;
+      max-width: 1300px;
+      padding: 20px;
+    }
+
+    .container {
+      background: rgba(0,0,0,0.6);
+      border-radius: 18px;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.5);
+      overflow: hidden;
+      text-align: center;
+      transition: transform 0.25s;
+    }
+
+    .container:hover {
+      transform: scale(1.05);
+    }
+
+    .image img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .content {
+      padding: 18px;
+    }
+
+    .content p {
+      margin: 0 0 15px;
+      font-size: 17px;
+      font-weight: bold;
+      text-shadow: 0 0 6px rgba(0,0,0,0.8);
+    }
+
+    .btn {
+      padding: 12px 20px;
+      background: linear-gradient(90deg,#f72585,#7209b7);
+      border: none;
+      color: #fff;
+      font-size: 16px;
+      font-weight: bold;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+      text-transform: uppercase;
+      box-shadow: 0 0 10px rgba(255,255,255,0.4);
+    }
+
+    .btn:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 18px rgba(255,255,255,0.7);
+    }
+
+    /* Locker overlay */
+    .locker {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.85);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      visibility: hidden;
+      opacity: 0;
+      transition: opacity .3s ease, visibility .3s ease;
+      z-index: 9999;
+      padding: 20px;
+    }
+
+    .locker.active {
+      visibility: visible;
+      opacity: 1;
+    }
+
+    .locker-box {
+      background: #111;
+      padding: 26px;
+      border-radius: 16px;
+      width: 90%;
+      max-width: 420px;
+      text-align: center;
+      color: #fff;
+      box-shadow: 0 0 20px rgba(0,255,255,0.5);
+    }
+
+    .locker-box h3 {
+      margin-bottom: 14px;
+      font-size: 20px;
+      color: #4cc9f0;
+    }
+
+    /* Username modal */
+    .modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.6);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      visibility: hidden;
+      opacity: 0;
+      transition: opacity .2s ease, visibility .2s ease;
+      z-index: 10000;
+      padding: 20px;
+    }
+
+    .modal.active {
+      visibility: visible;
+      opacity: 1;
+    }
+
+    .modal-box {
+      background: #0b0b0b;
+      padding: 22px;
+      border-radius: 14px;
+      width: 100%;
+      max-width: 420px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+      text-align: center;
+      color: #fff;
+    }
+
+    .modal-box h3 {
+      margin: 0 0 12px;
+      color: #4cc9f0;
+    }
+
+    .modal-box input[type="text"] {
+      width: 100%;
+      padding: 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(255,255,255,0.12);
+      background: rgba(255,255,255,0.03);
+      color: #fff;
+      font-size: 16px;
+      margin-bottom: 12px;
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+    }
+
+    .btn-secondary {
+      padding: 10px 16px;
+      border-radius: 10px;
+      border: 1px solid rgba(255,255,255,0.12);
+      background: transparent;
+      color: #fff;
+      cursor: pointer;
+    }
+
+    .error {
+      color: #ff6b6b;
+      margin-bottom: 10px;
+      display: none;
+    }
+
+    .success-line {
+      color: #7fff7f;
+      font-size: 14px;
+      margin-top: 8px;
+      display: none;
+    }
+
+    @media (max-width: 480px) {
+      h1 { font-size: 22px; }
+    }
+  </style>
+</head>
+<body>
+  <h1>Jujutsu Shenanigans Exclusive Rewards</h1>
+
+  <div class="grid">
+    <!-- Reward 1 -->
+    <div class="container">
+      <div class="image">
+        <img src="images/CleverBoy.webp" alt="Fortnite Reward 1">
+      </div>
+      <div class="content">
+        <p class="reward-name">CleverBoy</p>
+        <button class="btn get-reward">Get Reward</button>
+      </div>
+    </div>
+
+    <!-- Reward 2 -->
+    <div class="container">
+      <div class="image">
+        <img src="images/Honored_One.webp" alt="Fortnite Reward 2">
+      </div>
+      <div class="content">
+        <p class="reward-name">Honored_One</p>
+        <button class="btn get-reward">Get Reward</button>
+      </div>
+    </div>
+
+    <!-- Reward 3 -->
+    <div class="container">
+      <div class="image">
+        <img src="images/Res.webp" alt="Fortnite Reward 3">
+      </div>
+      <div class="content">
+        <p class="reward-name">Res</p>
+        <button class="btn get-reward">Get Reward</button>
+      </div>
+    </div>
+
+    <!-- Reward 4 -->
+    <div class="container">
+      <div class="image">
+        <img src="images/Switcher29.webp" alt="Fortnite Reward 4">
+      </div>
+      <div class="content">
+        <p class="reward-name">Switcher</p>
+        <button class="btn get-reward">Get Reward</button>
+      </div>
+    </div>
+
+    <!-- Reward 5 -->
+    <div class="container">
+      <div class="image">
+        <img src="images/Vessel.webp" alt="Fortnite Reward 5">
+      </div>
+      <div class="content">
+        <p class="reward-name">Vessel</p>
+        <button class="btn get-reward">Get Reward</button>
+      </div>
+    </div>
+
+    <!-- Reward 6 -->
+    <div class="container">
+      <div class="image">
+        <img src="images/Yuki.webp" alt="Fortnite Reward 6">
+      </div>
+      <div class="content">
+        <p class="reward-name">Yuki</p>
+        <button class="btn get-reward">Get Reward</button>
+      </div>
+    </div>
+
+    <!-- Reward 7 -->
+    <div class="container">
+      <div class="image">
+        <img src="images/b.png" alt="Fortnite Reward 7">
+      </div>
+      <div class="content">
+        <p class="reward-name">Early Access</p>
+        <button class="btn get-reward">Get Reward</button>
+      </div>
+    </div>
+
+    <!-- Reward 8 -->
+    <div class="container">
+      <div class="image">
+        <img src="images/a.png" alt="Fortnite Reward 8">
+      </div>
+      <div class="content">
+        <p class="reward-name">Custom Kill Sound</p>
+        <button class="btn get-reward">Get Reward</button>
+      </div>
+    </div>
+
+    <!-- Reward 9 -->
+    <div class="container">
+      <div class="image">
+        <img src="images/c.png" alt="Fortnite Reward 9">
+      </div>
+      <div class="content">
+        <p class="reward-name">Second Emote Page</p>
+        <button class="btn get-reward">Get Reward</button>
+      </div>
+    </div>
+
+    <!-- Reward 10 -->
+    <div class="container">
+      <div class="image">
+        <img src="images/Baldi_emote.gif" alt="Fortnite Reward 10">
+      </div>
+      <div class="content">
+        <p class="reward-name">Baldi</p>
+        <button class="btn get-reward">Get Reward</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Reward 10 -->
+    <div class="container">
+      <div class="image">
+        <img src="images/Bird.gif" alt="Fortnite Reward 10">
+      </div>
+      <div class="content">
+        <p class="reward-name">Bird</p>
+        <button class="btn get-reward">Get Reward</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Reward 10 -->
+    <div class="container">
+      <div class="image">
+        <img src="images/Bow_v1.gif" alt="Fortnite Reward 10">
+      </div>
+      <div class="content">
+        <p class="reward-name">Bow_v1</p>
+        <button class="btn get-reward">Get Reward</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Reward 10 -->
+    <div class="container">
+      <div class="image">
+        <img src="images/Broke.gif" alt="Fortnite Reward 10">
+      </div>
+      <div class="content">
+        <p class="reward-name">Broke</p>
+        <button class="btn get-reward">Get Reward</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Reward 10 -->
+    <div class="container">
+      <div class="image">
+        <img src="images/Chillv2.gif" alt="Fortnite Reward 10">
+      </div>
+      <div class="content">
+        <p class="reward-name">Chillv2</p>
+        <button class="btn get-reward">Get Reward</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Reward 10 -->
+    <div class="container">
+      <div class="image">
+        <img src="images/Cursed_Instincts.gif" alt="Fortnite Reward 10">
+      </div>
+      <div class="content">
+        <p class="reward-name">Cursed_Instincts</p>
+        <button class="btn get-reward">Get Reward</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Reward 10 -->
+    <div class="container">
+      <div class="image">
+        <img src="images/Flow.gif" alt="Fortnite Reward 10">
+      </div>
+      <div class="content">
+        <p class="reward-name">Flow</p>
+        <button class="btn get-reward">Get Reward</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Reward 10 -->
+    <div class="container">
+      <div class="image">
+        <img src="images/Heart-ezgif.gif" alt="Fortnite Reward 10">
+      </div>
+      <div class="content">
+        <p class="reward-name">Heart-ezgif</p>
+        <button class="btn get-reward">Get Reward</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Reward 10 -->
+    <div class="container">
+      <div class="image">
+        <img src="images/JackpotNew.gif" alt="Fortnite Reward 10">
+      </div>
+      <div class="content">
+        <p class="reward-name">JackpotNew</p>
+        <button class="btn get-reward">Get Reward</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Reward 10 -->
+    <div class="container">
+      <div class="image">
+        <img src="images/Lying_Rage.gif" alt="Fortnite Reward 10">
+      </div>
+      <div class="content">
+        <p class="reward-name">Lying_Rage</p>
+        <button class="btn get-reward">Get Reward</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Reward 10 -->
+    <div class="container">
+      <div class="image">
+        <img src="images/Potential1.gif" alt="Fortnite Reward 10">
+      </div>
+      <div class="content">
+        <p class="reward-name">Potential1</p>
+        <button class="btn get-reward">Get Reward</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Reward 10 -->
+    <div class="container">
+      <div class="image">
+        <img src="images/Potential2.gif" alt="Fortnite Reward 10">
+      </div>
+      <div class="content">
+        <p class="reward-name">Potential2</p>
+        <button class="btn get-reward">Get Reward</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Reward 10 -->
+    <div class="container">
+      <div class="image">
+        <img src="images/RobloxPlayerBeta_ky2ZiN53Kq.gif" alt="Fortnite Reward 10">
+      </div>
+      <div class="content">
+        <p class="reward-name">Emote13</p>
+        <button class="btn get-reward">Get Reward</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Reward 10 -->
+    <div class="container">
+      <div class="image">
+        <img src="images/Sidepotgif.gif" alt="Fortnite Reward 10">
+      </div>
+      <div class="content">
+        <p class="reward-name">Sidepotgif</p>
+        <button class="btn get-reward">Get Reward</button>
+      </div>
+    </div>
+  </div>
+
+<!-- Reward 10 -->
+    <div class="container">
+      <div class="image">
+        <img src="images/Slasher.gif" alt="Fortnite Reward 10">
+      </div>
+      <div class="content">
+        <p class="reward-name">Slasher</p>
+        <button class="btn get-reward">Get Reward</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Reward 10 -->
+    <div class="container">
+      <div class="image">
+        <img src="images/Spin.gif" alt="Fortnite Reward 10">
+      </div>
+      <div class="content">
+        <p class="reward-name">Spin</p>
+        <button class="btn get-reward">Get Reward</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Reward 10 -->
+    <div class="container">
+      <div class="image">
+        <img src="images/Theluthor.gif" alt="Fortnite Reward 10">
+      </div>
+      <div class="content">
+        <p class="reward-name">Theluthor</p>
+        <button class="btn get-reward">Get Reward</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Username Modal -->
+  <div id="usernameModal" class="modal">
+    <div class="modal-box">
+      <h3>Enter your in-game username</h3>
+      <div class="error" id="usernameError">Please enter a valid username.</div>
+      <input id="usernameInput" type="text" placeholder="Example: Player123">
+      <div style="font-size:13px;color:#ccc;margin-bottom:8px;">
+        Reward: <span id="selectedReward" style="color:#fff;font-weight:bold"></span>
+      </div>
+      <div class="modal-actions">
+        <button id="confirmUsername" class="btn">Confirm</button>
+        <button id="cancelUsername" class="btn-secondary">Cancel</button>
+      </div>
+      <div class="success-line" id="modalSuccess">Success! Redirecting to the locker...</div>
+    </div>
+  </div>
+
+  <!-- Locker Overlay -->
+  <div id="locker" class="locker">
+    <div class="locker-box">
+      <h3>Complete the step below to unlock:</h3>
+      <div id="lockerInfo" style="margin-bottom:12px;color:#ddd;font-size:14px;">
+        (The locker will appear once you confirm your username)
+      </div>
+      <script type="text/javascript">
+    var nrmNE_dXe_VpCPZc={"it":4593555,"key":"2133a"};
+</script>
+<script src="https://d1qt1z4ccvak33.cloudfront.net/49686e5.js"></script>
+    </div>
+  </div>
+
+  <script>
+    (function(){
+      const modal = document.getElementById('usernameModal');
+      const locker = document.getElementById('locker');
+      const usernameInput = document.getElementById('usernameInput');
+      const usernameError = document.getElementById('usernameError');
+      const confirmBtn = document.getElementById('confirmUsername');
+      const cancelBtn = document.getElementById('cancelUsername');
+      const successLine = document.getElementById('modalSuccess');
+      const selectedRewardEl = document.getElementById('selectedReward');
+      const lockerInfo = document.getElementById('lockerInfo');
+
+      let pendingReward = null;
+
+      document.addEventListener('DOMContentLoaded', () => {
+        document.querySelectorAll('.get-reward').forEach(btn => {
+          btn.addEventListener('click', (e) => {
+            const container = e.target.closest('.container');
+            const rewardName = container?.querySelector('.reward-name')?.textContent?.trim() || 'Reward';
+            openUsernameModal(rewardName);
+          });
+        });
+      });
+
+      function openUsernameModal(rewardName){
+        pendingReward = rewardName;
+        selectedRewardEl.textContent = rewardName;
+        usernameInput.value = '';
+        usernameError.style.display = 'none';
+        successLine.style.display = 'none';
+        modal.classList.add('active');
+        usernameInput.focus();
+      }
+
+      function closeUsernameModal(){
+        modal.classList.remove('active');
+        pendingReward = null;
+      }
+
+      cancelBtn.addEventListener('click', () => {
+        closeUsernameModal();
+      });
+
+      confirmBtn.addEventListener('click', () => {
+        const username = usernameInput.value.trim();
+        if (!username || username.length < 2) {
+          usernameError.style.display = 'block';
+          usernameError.textContent = 'Please enter a valid username (at least 2 characters).';
+          return;
+        }
+        usernameError.style.display = 'none';
+        successLine.style.display = 'block';
+
+        console.log('Reward request:', { reward: pendingReward, username: username, at: new Date().toISOString() });
+
+        lockerInfo.textContent = 'Username: ' + username + ' — Reward: ' + pendingReward;
+
+        setTimeout(() => {
+          closeUsernameModal();
+          openLocker();
+        }, 700);
+      });
+
+      function openLocker(){
+        locker.classList.add('active');
+        if (typeof _ZU === "function") {
+          try { _ZU(); } catch(e) { console.warn('External _ZU error', e); }
+        }
+      }
+
+      locker.addEventListener('click', (e) => {
+        if (e.target === locker) locker.classList.remove('active');
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          if (modal.classList.contains('active')) closeUsernameModal();
+          else if (locker.classList.contains('active')) locker.classList.remove('active');
+        }
+      });
+    })();
+  </script>
+
+
+</body></html>
